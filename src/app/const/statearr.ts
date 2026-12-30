@@ -1,0 +1,22 @@
+export const stateArr:string[] = [
+  'Maharashtra',
+  'Gujarat',
+  'Goa',
+  'Rajasthan',
+  'Karnataka',
+  'Madhya Pradesh',
+  'Uttar Pradesh',
+  'Bihar',
+  'Punjab',
+  'Haryana',
+  'Delhi',
+  'Kerala',
+  'Tamil Nadu',
+  'Andhra Pradesh',
+  'Telangana',
+  'West Bengal',
+  'Assam',
+  'Odisha',
+  'Himachal Pradesh',
+  'Uttarakhand'
+];

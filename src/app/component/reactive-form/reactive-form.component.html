@@ -1,0 +1,316 @@
+<div class="container-fluid info">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 mt-5">
+            <div class="card card-info">
+                <div class="card-header ">
+                    <h3 class="text-center">Reactive Form</h3>
+                </div>
+
+                <div class="card-body">
+                    <form [formGroup]="SignUpForm" (ngSubmit)="Onsubmit()">
+                        <div class="form-group">
+                            <label for="userName">UserName <sup>*</sup></label>
+                            <input name="userName" id="userName" type="text" class="form-control"
+                            placeholder="Enter UserName..." formControlName="userName">
+
+                            <strong class="text-danger" *ngIf="control['userName'].touched &&
+                             control['userName'].hasError('required')">
+                            User_name is Required Filed !! 
+                            </strong>
+
+                            <div class="ng-dirty">
+                                <strong class="text-danger" *ngIf="control['userName'].dirty &&
+                                 control['userName'].hasError('minlength')">
+                                Required length should be 5 !! 
+                                </strong>
+                                <br>
+                                <strong class="text-danger" *ngIf="control['userName'].dirty &&
+                                 control['userName'].hasError('pattern')">
+                                Invalid User_name !! 
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Email">Email <sup>*</sup></label>
+                            <input  name="Email" id="Email" type="text" class="form-control"
+                            placeholder="Enter Email..." formControlName="Email">
+
+                            <strong class="text-danger" *ngIf="control['Email'].touched &&
+                            control['Email'].hasError('required')">
+                            Email is  Required field !! 
+                            </strong>
+
+                            <div class="ng-dirty">
+                            <strong class="text-danger" *ngIf="control['Email'].dirty &&
+                            control['Email'].hasError('minlength')">
+                            Required length should be 7!! 
+                            </strong>
+                            <br>
+                            <strong class="text-danger" *ngIf="control['Email'].dirty &&
+                            control['Email'].hasError('pattern')">
+                            Invalid Email !! 
+                            </strong>
+                        </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="EmpId">EmpId <sup>*</sup></label>
+                            <input type="text" name="EmpId" id="EmpId"
+                            class="form-control" placeholder="Emp_Id (E123)"
+                            formControlName="EmpId">
+
+                            <strong class="text-danger" *ngIf="control['EmpId'].touched &&
+                            control['EmpId'].hasError('required')">
+                            Emp_Id is  Required field !! 
+                            </strong>
+                            
+                            <strong class="text-danger" *ngIf="control['EmpId'].dirty &&
+                            control['EmpId'].hasError('pattern')">
+                            Invalid Emp_Id  !! 
+                            </strong>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="Gender" class="ml-2" mr-2>Gender </label>
+
+                            <br>
+                            <label for="Female" class="mr-2">
+                                <input type="radio" id="Female" formControlName="Gender"
+                                value="Female"> Female
+                            </label>
+
+                             <label for="Male" class="mr-2">
+                                <input type="radio" id="Male" formControlName="Gender"
+                                value="Male"> Male
+                            </label>
+                        </div>
+
+                        <div formArrayName="skills">
+                            <h4>Skill</h4>
+                            <div class="row" *ngFor="let skill of SkillsArr.controls ; let i=index">
+                                <div class="col-md-10">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control"
+                                        [formControlName]="i">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2" *ngIf="i>0">
+                                    <button type="button" class="btn btn-sm btn-danger"
+                                    (click)="RemoveSkills(i)">Remove
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-sm"
+                            (click)="Addskills()" [disabled]="SkillsArr.invalid">
+                            Add Skills
+                        </button>
+                        </div>
+
+                            <div formArrayName="dependents">
+                                <div class="row mt-5" [formGroupName]="i"
+                                *ngFor="let dependent of Dependents.controls; let i=index">
+
+                                    <div class="col-md-3">Name*    
+                                    <input type="text" class="form-control" placeholder="Enter Name"
+                                    formControlName="Name">
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        RelationShip *
+                                        <input type="text" class="form-control" placeholder="Enter RelationShip.."
+                                        formControlName="RelationShip">
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        Citizen *
+                                        <input type="text" class="form-control" placeholder="Enter Citizen."
+                                        formControlName="Citizen">
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        Istravelwith? *
+                                        <select class="form-control" formControlName="Istravelwith">
+                                            <option value="">select</option>
+                                            <option value="yes">Yes</option>
+                                            <option value="no">No</option>
+                                        </select>
+                                    </div>
+                                
+
+                              <div class="col-md-12">
+                                <button type="button" class="btn btn-sm btn-danger mt-2 ml-2"
+                                (click)="Remove_Dependents(i)" *ngIf="i>0">Remove
+                                </button>
+                               
+                               </div>
+                            </div>
+                             <button type="button" class="btn btn-sm btn-warning mt-2"
+                               (click)="Add_Dependents()"
+                                [disabled]="Dependents.at(Dependents.length-1).invalid">
+                                Add Dependents
+                               </button>
+                            </div>
+                            
+
+                            <div class="row" formGroupName="Address">
+                                <div class="col-md-6 mt-4">
+                                    <h3 class="text-center">Current Address</h3>
+                                    <div class="form-group" formGroupName="current">
+                                        <label for="curr-country">Country *</label>
+                                        <select name="curr-country" id="curr-country"
+                                        class="form-control" formControlName="Country">
+                                      <option [ngValue]="null">Select Country</option>  
+                                      <option [value]="country" *ngFor="let country of countryArr">
+                                        {{country}}
+                                      </option>  
+                                    </select>
+
+                                    <label for="curr-state">State *</label>
+                                    <select name="curr-state" id="curr-state" class="form-control"
+                                    formControlName="State">
+                                    <option [ngValue]="null">Select state</option>
+                                    <option [value]="state" *ngFor="let state of stateArr">
+                                        {{state}}
+                                    </option>
+                                   </select>
+
+                                   <label for="curr-City"> City *</label>
+                                   <input type="text" class="form-control" id="curr-City" name="curr-City"
+                                   placeholder="Enter State" formControlName="City">
+
+                                   <label for="curr-Pincode"> Pincode *</label>
+                                   <input type="text" class="form-control" id="curr-Pincode" name="curr-Pincode"
+                                   placeholder="Enter Pincode" formControlName="Pincode">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mt-4">
+                                    <h3 class="text-center">Permannt Address</h3>
+
+                                    <div class="form-group" formGroupName="Permenant" >
+                                        <label for="Pre-Country">Country *</label>
+                                        <select name="Pre-Country" id="Pre-Country" class="form-control"
+                                        formControlName="Country">
+                                         <option [ngValue]="null">Select Country</option>  
+                                         <option [value]="country" *ngFor="let country of countryArr">
+                                          {{country}}
+                                      </option>  
+                                    </select>
+
+                                    <label for="pre-state">State *</label>
+                                    <select name="pre-state" id="pre-state" class="form-control"
+                                    formControlName="State">
+                                    <option [ngValue]="null">Select state</option>
+                                    <option [value]="state" *ngFor="let state of stateArr">
+                                        {{state}}
+                                    </option>
+                                   </select>
+
+                                   <label for="pre-City"> City *</label>
+                                   <input type="text" class="form-control" id="pre-City" name="pre-City"
+                                   placeholder="Enter State" formControlName="City">
+
+                                   <label for="pre-Pincode"> Pincode *</label>
+                                   <input type="text" class="form-control" id="pre-Pincode" name="pre-Pincode"
+                                   placeholder="Enter Pincode" formControlName="Pincode">
+                                    </div>
+                                </div>                              
+
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label for="isAddress_same">
+                                            <input type="checkbox" id="isAddress_same" name="isAddress_same"
+                                            formControlName="isAddress_same">
+                                            As Above ?
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                       
+
+
+                            <div class="form-group">
+                                <label for="Password">Password *</label>
+
+                                <div class="position-relative">
+                                    <input [type]="showPassword ? 'text' : 'password'"
+                                    id="Password" class="form-control" placeholder="Enter Password" 
+                                    formControlName="Password" (input)="checkPassword($event)"
+                                    (focus)="PasswordPopup=true" (blur)="PasswordPopup=false">
+
+                                    
+
+                                    <button type="button" class="password-toggel"
+                                    (click)="togglePassword()">
+                                    <i [class]="showPassword ? 'fa-solid fa-eye' :'fa-solid fa-eye-slash'"></i>
+                                   </button>
+                                </div>
+
+                                <div class="mt-3" *ngIf="PasswordPopup && !isPasswordvalid">
+                                    <p [class.text-success]="hasMinLength"
+                                    [class.text-danger]="!hasMinLength">
+                                    {{hasMinLength ? '✔' :'✘'}} Minimum 8 characters
+                                    </p>
+
+                                     <p [class.text-success]="hasLowerCase"
+                                    [class.text-danger]="!hasLowerCase">
+                                    {{hasLowerCase ? '✔' :'✘'}} one lower case letter
+                                    </p>
+
+                                     <p [class.text-success]="hasUpperCase"
+                                    [class.text-danger]="!hasUpperCase">
+                                    {{hasUpperCase ? '✔' :'✘'}} one UpperCase letter
+                                    </p>
+
+                                    <p [class.text-success]="hasNumber"
+                                    [class.text-danger]="!hasNumber">
+                                    {{hasNumber ? '✔' :'✘'}} one  number
+                                    </p>
+
+                                     <p [class.text-success]="hasSpecialChar"
+                                    [class.text-danger]="!hasSpecialChar">
+                                    {{hasSpecialChar ? '✔' :'✘'}} one  Special Character
+                                    </p>
+
+                                </div>
+
+                                <strong class="text-danger" *ngIf="control['Password'].touched &&
+                                control['Password'].hasError('required')">
+                                  Password is Required field !
+                                </strong>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirm-pass">Confirm Password *</label>
+
+                                <div class="position-relative">
+                                    <input [type]="showConfirmPassword ? 'text': 'password'"
+                                    id="confirm-pass" class="form-control" placeholder="Enter Confirm Password"
+                                    formControlName="ConfirmPassword">
+
+                                    <button type="button" class="password-toggel" 
+                                    (click)="toggleConfirmPassword()">
+                                    <i [class]=" showConfirmPassword ? 'fa-solid fa-eye':'fa-solid fa-eye-slash'"></i>
+                                    </button>
+                                </div>
+
+                                <strong class="text-danger" *ngIf="control['ConfirmPassword'].touched && 
+                                control['ConfirmPassword'].hasError('required')">Confirm Password is required field !
+                                </strong>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-block btn-primary">
+                                    Submit 
+                                </button>
+                            </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

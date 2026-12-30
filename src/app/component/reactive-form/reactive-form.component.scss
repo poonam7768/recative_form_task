@@ -1,0 +1,48 @@
+
+.info{
+   margin: 0;
+   min-height: 100vh;
+   min-width: 100%;
+   background: linear-gradient(135deg,#6f9187,#bd8ac7);
+   margin-bottom: 10px;
+}
+
+h3{
+    font-size: larger;
+    font-weight: 700;
+}
+
+.card-info{
+    border-radius: 30px;
+    margin-top: 50px;
+    font-weight: 400;
+    font-size: larger; 
+}
+
+
+
+.position-relative{
+    position:relative;
+    width: 100%;
+}
+
+.position-relative .form-control{
+    padding-right: 40px;
+}
+
+.password-toggel{
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform: translateY(-50%);
+    border:none;
+    background: transparent;
+    padding:5px;
+    z-index:2;
+    cursor: pointer;
+    color:#333;
+}
+
+.password-toggel i{
+    font-size: 16px;
+}
